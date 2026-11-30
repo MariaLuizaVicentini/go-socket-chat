@@ -60,22 +60,33 @@ Cliente A ──TCP──► Servidor ◄──TCP── Cliente B
 
 ### Buffers
 
-é uma área temporária de memória usada para guardar dados enquanto eles estão sendo transferidos ou processados.
+Um buffer é uma região temporária da memória utilizada pra armazenar dados enquanto eles estão sendo transferidos de um lugar pra outro. 
 
-ele permite:
-- ler uma quantidade maior de dados de uma vez
-- guardar esses dados temporariamente na memoria
-- consumir os dados aos poucos, conforme necessário
+Quando um cliente envia uma mensagem para o servidor, os dados chegam pela conexão da rede. Porém, não necessariamente chegam todos de uma vez ou no formato que queremos trabalhar. 
 
-vantagem:
-- reduzir a quantidade de operações de Entrada e Saida.
+O buffer ajuda a armazenar temporariamente esses dados pra que possamos processá-los em tempo real.
+
+Basicamente, o buffer funciona como um espaço temporário de armazenamento durante a leitura ou escrita de dados. 
 
 Na prática, ele funciona como uma camada entre a origem/destino dos dados e o seu código.
 
-### Listener (Ouvinte)
+--- 
 
-É basicamente um ouvinte que fica aguardando outros programas ou clientes tentarem estabelecer uma conexão com sua aplicação.
+### Bufio
 
-- listen cria um ouvinte pra escutar conexoes na porta passada
-- accept aceita as conexoes
-- net.Conn representa a conexao estabelecida entre cliente e servidor
+Pacote do Go que facilita leitura e escrita de dados usando um espaço temporário na memória (buffer) para deixar o processo mais rápido e organizado.
+
+* **`NewScanner()`**:
+* Recebe a origem dos dados (como uma conexão TCP).
+* Guarda o que chega em um buffer interno para processar aos poucos.
+* Por padrão, separa o texto linha por linha.
+
+
+
+### Listener
+
+É o "ouvinte" do servidor: fica esperando alguém tentar conectar na sua aplicação.
+
+* **`Listen`**: abre uma porta e deixa o servidor pronto para receber chamadas.
+* **`Accept`**: atende quem tentou conectar e libera a conversa.
+* **`net.Conn`**: representa o canal aberto entre cliente e servidor para trocar dados.

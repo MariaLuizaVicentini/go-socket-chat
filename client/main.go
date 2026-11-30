@@ -45,7 +45,12 @@ func main()  {
 
 		msgText := scannerInput.Text()
 
-		_, err := serverConnection.Write([]byte(msgText + "\n"))
+		message := Message{
+			MessageText: msgText,
+			SenderName: user,
+		}
+
+		_, err := serverConnection.Write([]byte(message.ToJsonString()))
 		if err != nil {
 			fmt.Println("Erro ao enviar mensagem")
 			break

@@ -43,7 +43,7 @@ func handleConnection(connection net.Conn)  {
 
 		fmt.Println("Mensagem recebida" + clienteMsg)
 
-		response := fmt.Sprintf("Servidor: mensagem %s recebida com sucesso!", clienteMsg)
+		response := fmt.Sprintf("Servidor: mensagem %s recebida com sucesso!\n", clienteMsg)
 
 		_, err := connection.Write([]byte(response))
 
@@ -52,4 +52,11 @@ func handleConnection(connection net.Conn)  {
 			break
 		}
 	}
+
+	err := scanner.Err()
+
+	if err != nil {
+		fmt.Println("Erro ao ler mensagem:", err)
+	}
+}
 }

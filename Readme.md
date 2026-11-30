@@ -56,3 +56,26 @@ Cliente A ──TCP──► Servidor ◄──TCP── Cliente B
 4. O servidor recebe e processa as mensagens.
 5. O servidor retransmite as mensagens para os outros clientes conectados.
 
+---
+
+### Buffers
+
+é uma área temporária de memória usada para guardar dados enquanto eles estão sendo transferidos ou processados.
+
+ele permite:
+- ler uma quantidade maior de dados de uma vez
+- guardar esses dados temporariamente na memoria
+- consumir os dados aos poucos, conforme necessário
+
+vantagem:
+- reduzir a quantidade de operações de Entrada e Saida.
+
+Na prática, ele funciona como uma camada entre a origem/destino dos dados e o seu código.
+
+### Listener (Ouvinte)
+
+É basicamente um ouvinte que fica aguardando outros programas ou clientes tentarem estabelecer uma conexão com sua aplicação.
+
+- listen cria um ouvinte pra escutar conexoes na porta passada
+- accept aceita as conexoes
+- net.Conn representa a conexao estabelecida entre cliente e servidor

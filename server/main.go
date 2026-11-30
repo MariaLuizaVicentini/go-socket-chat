@@ -59,4 +59,3 @@ func handleConnection(connection net.Conn)  {
 		fmt.Println("Erro ao ler mensagem:", err)
 	}
 }
-}

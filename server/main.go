@@ -45,7 +45,7 @@ func handleConnection(connection net.Conn)  {
 
 		response := fmt.Sprintf("Servidor: mensagem %s recebida com sucesso!\n", clienteMsg)
 
-		_, err := connection.Write([]byte(response))
+		_, err := connection.Write([]byte(response + "\n"))
 
 		if err != nil {
 			fmt.Println("Erro ao enviar mensagem ao client")

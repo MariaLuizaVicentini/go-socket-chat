@@ -2,10 +2,11 @@ package main
 
 import (
 	"bufio"
-	"encoding/json"
+	"client/ui"
 	"fmt"
 	"net"
 	"os"
+	"charm.land/bubbletea/v2"
 )
 
 
@@ -28,66 +29,22 @@ func main()  {
 		user = userNameInput.Text()
 	}
 
+	model := ui.InitModel(serverConnection, user)
+	p := tea.NewProgram(model)
+
 	go func ()  {
 		serverScanner := bufio.NewScanner(serverConnection)
 		for serverScanner.Scan(){
 			text := serverScanner.Text()
-			message, _ := FromJsonString(text)
+			message, _ := ui.FromJsonString(text)
 
-			fmt.Printf("[%s]: %s", message.SenderName, message.MessageText)
-		}
+
+			p.Send(message)}
 	}()
 
-	scannerInput := bufio.NewScanner(os.Stdin)
-	fmt.Println("Digite sua mensagem:")
-
-	for {
-		if !scannerInput.Scan(){
-			break
-		}
-
-		msgText := scannerInput.Text()
-
-		message := Message{
-			MessageText: msgText,
-			SenderName: user,
-		}
-
-		_, err := serverConnection.Write([]byte(message.ToJsonString()))
-		if err != nil {
-			fmt.Println("Erro ao enviar mensagem")
-			break
-		}
+	if _, err := p.Run(); err != nil {
+		fmt.Println("Erro ao inicializar UI", err)
+		return
 	}
 }
 
-
-type Message struct {
-	SenderName string
-	MessageText string
-}
-
-
-func FromJsonString(data string) (Message, error)  {
-	var message Message
-
-	if len(data) <= 0 {
-		return Message{}, fmt.Errorf("Mensagem vazia")
-	}
-
-	err := json.Unmarshal([]byte(data), &message)
-	if err != nil {
-		return Message{}, fmt.Errorf("Mensagem vazia")
-	}
-
-	return message, nil
-}
-
-
-func (m Message) ToJsonString() string {
-	data, err := json.Marshal(m)
-	if err != nil {
-		return ""
-	}
-	return fmt.Sprintf("%s\n", string(data))
-}

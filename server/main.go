@@ -16,6 +16,12 @@ func main()  {
 
 
 	defer listener.Close()
+
+	chatGroup := &ChatGroup{
+		Connections: []net.Conn{},
+	}
+
+
 	fmt.Println("SERVIDOR RODANDO NA 8080")
 
 	for {
@@ -25,16 +31,19 @@ func main()  {
 			return
 		}		
 		
-
-		go handleConnection(connection)
+		chatGroup.Connections = append(chatGroup.Connections, connection)
+		go handleConnection(connection, chatGroup)
 	}
 
 }
 
+type ChatGroup struct {
+	Connections []net.Conn
+}
 
-
-func handleConnection(connection net.Conn)  {
+func handleConnection(connection net.Conn, chat *ChatGroup)  {
 	defer connection.Close()
+
 	fmt.Println("Novo cliente conectado")
 
 	scanner := bufio.NewScanner(connection)
@@ -51,11 +60,19 @@ func handleConnection(connection net.Conn)  {
 
 		fmt.Printf("Mensagem recebida do user: [%s] - Mensagem [%s]\n", message.SenderName, message.MessageText)
 		
-		_, err = connection.Write([]byte(message.ToJsonString()))
+		for _, userConn := range chat.Connections {
 
-		if err != nil {
-			fmt.Println("Erro ao enviar mensagem ao client")
-			break
+			if userConn == connection {
+				continue
+			}
+			
+			fmt.Printf("Mensagem [%s] - enviada para [%s]\n", message.MessageText, userConn.RemoteAddr())
+		
+			_, err = userConn.Write([]byte(message.ToJsonString()))
+			if err != nil {
+				fmt.Println("Erro ao enviar mensagem ao client")
+				break
+			}
 		}
 	}
 

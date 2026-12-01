@@ -31,7 +31,10 @@ func main()  {
 	go func ()  {
 		serverScanner := bufio.NewScanner(serverConnection)
 		for serverScanner.Scan(){
-			fmt.Println(serverScanner.Text())
+			text := serverScanner.Text()
+			message, _ := FromJsonString(text)
+
+			fmt.Printf("[%s]: %s", message.SenderName, message.MessageText)
 		}
 	}()
 

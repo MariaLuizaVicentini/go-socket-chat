@@ -40,13 +40,18 @@ func handleConnection(connection net.Conn)  {
 	scanner := bufio.NewScanner(connection)
 
 	for scanner.Scan(){
-		clienteMsg := scanner.Text()
+		clientMsg := scanner.Text()
+		fmt.Println("Mensagem recebida" + clientMsg)
 
-		fmt.Println("Mensagem recebida" + clienteMsg)
+		message, err :=  FromJsonString(clientMsg)
+		if err != nil {
+			return
+		}
 
-		response := fmt.Sprintf("Servidor: mensagem %s recebida com sucesso!\n", clienteMsg)
 
-		_, err := connection.Write([]byte(response + "\n"))
+		fmt.Printf("Mensagem recebida do user: [%s] - Mensagem [%s]\n", message.SenderName, message.MessageText)
+		
+		_, err = connection.Write([]byte(message.ToJsonString()))
 
 		if err != nil {
 			fmt.Println("Erro ao enviar mensagem ao client")
